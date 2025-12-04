@@ -98,9 +98,24 @@ public class CalculadoraFazendaUI extends JFrame {
             double diametro = Double.parseDouble(campoDiametro.getText());
             int voltas = Integer.parseInt(campoVoltas.getText());
             
+            // ---------------------------------------------------------------------
+            // Lógica das Fórmulas:
+            
+            // Cálculo do Raio (R)
+            // Lógica: O Raio é sempre metade do Diâmetro.
             double raio = diametro / 2.0; 
+            
+            // Cálculo do Comprimento da Circunferência (C)
+            // Lógica: A volta única (Comprimento) é calculada por Pi (π) vezes o Diâmetro.
+            // Fórmula: C = π * D
             double comprimento = Math.PI * diametro;
+            
+            // Cálculo do Arame Total (A)
+            // Lógica: O total de arame é o Comprimento de uma volta multiplicado pelo número total de Voltas.
+            // Fórmula: A = C * Voltas
             double arameTotal = comprimento * voltas;
+            
+            // ---------------------------------------------------------------------
             
             labelResultadoRaio.setText(String.format("Raio (R): %.4f km", raio));
             labelResultadoComprimento.setText(String.format("Comprimento (C): %.4f km", comprimento));
